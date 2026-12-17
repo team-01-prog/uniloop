@@ -1,1 +1,18 @@
-
+<!--
+  CSS CONNECTION MAP:
+  src/styles/sample.css:
+    .display-font, html[lang=ur] body,html[lang=ur] .display-font, .gradient-text, .muted-
+      text, .page, .page.active
+  src/styles/react-support.css:
+    .muted-text, .uniloop-feature-tile small, .admin-empty
+-->
+<!-- CSS reference: sample.css: .page, .display-font, .gradient-text and shared muted-text/form utilities. -->
+<section class="page" id="p-updates"><div class="mx-auto max-w-4xl px-6 pt-14">
+  <a href="#/features" target="_blank" rel="noopener noreferrer" class="underline text-sm">
+  ← Back to Features
+  </a>
+  <h1 class="display-font text-4xl font-extrabold md:text-6xl">Smart <span class="gradient-text">Updates</span></h1>
+  <p class="mt-4 muted-text">When a deadline is 24 hours away, we email you the time left (needs the open tab or a server; see setup note in the code).</p>
+  <div id="updates-form-mount" data-react-form="updates"></div>
+  <div id="updates-list" class="mt-6 space-y-3"></div>
+</div></section>

@@ -1,1 +1,22 @@
-
+<!--
+  CSS: src/styles/sample.css styles .site-header-wrap, .site-header-inner, .brand-mark,
+  #desktop-navigation, #mobile-navigation and #auth.
+-->
+<header class="sticky top-0 z-50 w-full px-3 sm:px-4">
+  <div class="site-header-wrap mx-auto mt-3 max-w-6xl">
+    <div class="site-header-inner px-4 py-3 sm:px-5">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Transition: .brand-mark in src/styles/sample.css rotates and scales the logo mark on hover. -->
+        <a href="#/home" target="_blank" rel="noopener noreferrer" class="brand-link flex items-center gap-2.5" aria-label="UniCircle home"><span class="brand-mark gradient-background flex h-10 w-10 items-center justify-center rounded-xl text-xl text-white">🎓</span><span><span class="display-font block text-lg font-extrabold leading-tight">Uni<span class="gradient-text">Circle</span></span><span class="hidden text-[10px] font-semibold tracking-[.16em] muted-text sm:block">LEARN · CONNECT · GROW</span></span></a>
+        <!-- Transition: navigation link color and underline movement are defined in src/styles/sample.css. -->
+        <nav id="desktop-navigation" class="navigation-links hidden items-center gap-5 text-sm font-medium lg:flex" aria-label="Main"></nav>
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle-button" data-act="theme" class="button glass-card px-3 py-2" aria-label="Toggle dark mode">🌙</button>
+          <span id="auth" class="flex items-center gap-2"></span>
+          <button id="mobile-menu-button" class="glass-card rounded-xl px-3 py-2 text-xl lg:hidden" aria-label="Open menu" aria-expanded="false">☰</button>
+        </div>
+      </div>
+      <nav id="mobile-navigation" class="navigation-links mt-4 hidden flex-col gap-3 border-t pt-3 text-sm font-medium lg:hidden" style="border-color:var(--border)" aria-label="Mobile"></nav>
+    </div>
+  </div>
+</header>

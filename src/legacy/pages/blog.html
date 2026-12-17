@@ -1,1 +1,20 @@
-
+<!--
+  CSS CONNECTION MAP:
+  src/styles/sample.css:
+    .display-font, html[lang=ur] body,html[lang=ur] .display-font, .gradient-text, .muted-
+      text, .page, .page.active
+  src/styles/react-support.css:
+    .muted-text, .uniloop-feature-tile small, .admin-empty
+-->
+<!--
+  CSS reference: sample.css: .page, .display-font, .gradient-text and shared content-card
+  utilities. Article cover images are styled by .blog-cover in sample.css and created by
+  public/legacy.js.
+-->
+<section class="page" id="p-blog">
+  <section id="blog-top" class="pt-14 pb-8"><div class="mx-auto max-w-6xl px-6">
+    <h1 class="display-font text-4xl font-extrabold md:text-6xl">From the <span class="gradient-text">blog</span></h1>
+    <p class="mt-5 max-w-xl text-lg muted-text">Student tips, guides, and resources to help you thrive.</p>
+    <div id="blog" class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </div></section>
+</section>

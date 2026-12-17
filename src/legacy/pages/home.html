@@ -1,1 +1,122 @@
+<!--
+  CSS reference: sample.css: home/about panels, solution visuals, team message, floating
+  chips, cards and shared typography. react-support.css: .uniloop-home-hero-layout, .uniloop-
+  hero-visual and intro-card responsive layout.
+-->
+<section class="page" id="p-home">
+  <div class="uniloop-home-hero-layout mx-auto grid items-center gap-10 px-8 pt-16 pb-20 lg:grid-cols-2 xl:gap-16">
+    <div>
+      <h1 data-t="hero_h1" class="display-font mt-6 text-4xl font-extrabold leading-tight sm:text-5xl md:text-6xl">All Your University <span class="gradient-text">Resources</span> in One Place</h1>
+      <p data-t="hero_p" class="mt-6 max-w-xl text-lg muted-text">Notes, past papers and student tools organized by university, department and semester.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#/login?tab=up" target="_blank" rel="noopener noreferrer" class="button gradient-background px-7 py-3.5 text-white" style="box-shadow:var(--glow)">Create Account</a>
+        <a href="#/features" target="_blank" rel="noopener noreferrer" data-t="explore" class="button glass-card px-7 py-3.5">Explore Platform</a>
+        <a href="#/tools" target="_blank" rel="noopener noreferrer" data-t="try_tools" class="button glass-card px-7 py-3.5">Try Student Tools</a>
+      </div>
+    </div>
+    <!-- Right-side hero visual: replaced the photo with the exact content-card concept from the user's reference. -->
+    <!-- Animation: uniloop-card-drift in src/styles/react-support.css gently drifts and tilts the intro card. -->
+    <div class="uniloop-hero-visual">
+      <div class="uniloop-intro-card">
+        <div class="uniloop-mark">U</div>
+        <h2>A better way to<br><span>stay in the loop.</span></h2>
+        <div class="uniloop-feature-grid">
+          <div class="uniloop-feature-tile"><span>📚</span><b>Notes</b><small>Stay organized</small></div>
+          <div class="uniloop-feature-tile"><span>🎓</span><b>Events</b><small>Find opportunities</small></div>
+          <div class="uniloop-feature-tile"><span>⏱️</span><b>Focus</b><small>Build better habits</small></div>
+          <div class="uniloop-feature-tile"><span>🧭</span><b>Skills</b><small>Keep growing</small></div>
+        </div>
+      </div>
+      <!-- Animation: uniloop-chip-top-float in src/styles/react-support.css moves this upper chip gently up and down. -->
+      <div class="uniloop-float-chip uniloop-chip-top"><span>✨</span><b>Plan your semester</b></div>
+      <!-- Animation: uniloop-chip-bottom-float in src/styles/react-support.css moves this lower chip gently up and down. -->
+      <div class="uniloop-float-chip uniloop-chip-bottom"><span>📌</span><b>Everything in one place</b></div>
+    </div>
+  </div>
+  <div class="mx-auto grid max-w-6xl gap-6 px-6 md:grid-cols-2">
+    <div class="glass-card rounded-3xl p-8"><h2 class="display-font text-2xl font-bold">Our mission</h2><p class="mt-3 muted-text">To bridge the gap between learning and real-world success with a platform where students grow, connect and achieve their goals.</p></div>
+    <div class="glass-card rounded-3xl p-8"><h2 class="display-font text-2xl font-bold">Where we are now</h2><p class="mt-3 muted-text">UniCircle is in early beta, rolling out first at International Islamic University Islamabad. Created by the UniCircle Founding Four.</p></div>
+  </div>
 
+  <!-- THE PROBLEM -->
+  <div class="mx-auto max-w-6xl px-6 pt-20">
+    <span class="text-xs font-semibold uppercase" style="letter-spacing:.2em;color:var(--purple)">The problem</span>
+    <h2 class="display-font mt-3 text-3xl font-extrabold md:text-5xl">Student resources are <span class="gradient-text">scattered everywhere</span></h2>
+    <p class="mt-4 max-w-2xl muted-text">Every semester, students waste hours chasing the things they need to study.</p>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="glass-card rounded-3xl p-6"><div class="text-3xl">💬</div><h3 class="display-font mt-3 font-bold">Notes in chat groups</h3><p class="mt-2 text-sm muted-text">Lecture notes are buried in WhatsApp groups and are hard to find later.</p></div>
+      <div class="glass-card rounded-3xl p-6"><div class="text-3xl">📄</div><h3 class="display-font mt-3 font-bold">Past papers are hard to find</h3><p class="mt-2 text-sm muted-text">Papers are shared randomly, with no order by course or semester.</p></div>
+      <div class="glass-card rounded-3xl p-6"><div class="text-3xl">⏰</div><h3 class="display-font mt-3 font-bold">Missed deadlines</h3><p class="mt-2 text-sm muted-text">Assignments and exams are easy to forget when everything is in different places.</p></div>
+      <div class="glass-card rounded-3xl p-6"><div class="text-3xl">🧩</div><h3 class="display-font mt-3 font-bold">Too many apps</h3><p class="mt-2 text-sm muted-text">Students use a different tool for scanning, planning, timing and CVs.</p></div>
+    </div>
+  </div>
+
+  <!-- THE SOLUTION -->
+  <div class="mx-auto max-w-6xl px-6 pt-20">
+    <span class="text-xs font-semibold uppercase" style="letter-spacing:.2em;color:var(--purple)">The solution</span>
+    <h2 class="display-font mt-3 text-3xl font-extrabold md:text-5xl">One place, <span class="gradient-text">organized for you</span></h2>
+    <p class="mt-4 max-w-2xl muted-text">UniCircle brings resources together by university, department and semester, with tools that work right in your browser.</p>
+    <div class="solution-visual relative mt-8 overflow-hidden rounded-[2rem] p-5 sm:p-8">
+      <div class="absolute inset-0 gradient-background opacity-15"></div>
+      <div class="relative grid items-center gap-6 lg:grid-cols-[1.1fr_.9fr]">
+        <div class="overflow-hidden rounded-3xl shadow-xl">
+          <!-- Transition: transform .6s ease in src/styles/sample.css slowly zooms this solution image on hover. -->
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85" alt="Student organizing study materials on a laptop" class="solution-photo h-64 w-full object-cover sm:h-80">
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <!-- Transition: transform/box-shadow .25s in src/styles/sample.css lifts solution tiles on hover. -->
+          <a href="#/notes-hub" class="solution-tile glass-card rounded-2xl p-5"><span class="text-3xl">📚</span><b class="mt-2 block">Organize notes</b><span class="mt-1 block text-sm muted-text">Keep course material together</span></a>
+          <a href="#/study" class="solution-tile glass-card rounded-2xl p-5"><span class="text-3xl">⏱️</span><b class="mt-2 block">Focus better</b><span class="mt-1 block text-sm muted-text">Plan focused study sessions</span></a>
+          <a href="#/updates" class="solution-tile glass-card rounded-2xl p-5"><span class="text-3xl">🔔</span><b class="mt-2 block">Track deadlines</b><span class="mt-1 block text-sm muted-text">Stay ahead of important dates</span></a>
+          <a href="#/roadmaps" class="solution-tile glass-card rounded-2xl p-5"><span class="text-3xl">🧭</span><b class="mt-2 block">Build skills</b><span class="mt-1 block text-sm muted-text">Follow a clear learning path</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <a href="#/notes-hub" class="content-card rounded-3xl p-6"><div class="text-3xl">📖</div><h3 class="display-font mt-3 font-bold">Notes Hub</h3><p class="mt-2 text-sm muted-text">Scan or upload notes and export them as PDF or Word.</p></a>
+      <div class="content-card rounded-3xl p-6"><div class="text-3xl">📄</div><h3 class="display-font mt-3 font-bold">Past Papers <span class="coming-soon">Soon</span></h3><p class="mt-2 text-sm muted-text">Papers sorted by course and semester.</p></div>
+      <a href="#/updates" class="content-card rounded-3xl p-6"><div class="text-3xl">🔔</div><h3 class="display-font mt-3 font-bold">Smart Updates</h3><p class="mt-2 text-sm muted-text">Deadline reminders, with an email 24 hours before.</p></a>
+      <a href="#/tools" target="_blank" rel="noopener noreferrer" class="content-card rounded-3xl p-6"><div class="text-3xl">🛠️</div><h3 class="display-font mt-3 font-bold">Student Tools</h3><p class="mt-2 text-sm muted-text">CV builder, study timer, roadmaps and events.</p></a>
+    </div>
+  </div>
+
+  <!-- ABOUT US -->
+  <div class="mx-auto max-w-6xl px-6 pt-20">
+    <div class="about-panel glass-card rounded-[2rem] p-8 md:p-12">
+      <div class="relative z-10">
+        <span class="text-xs font-semibold uppercase" style="letter-spacing:.2em;color:var(--purple)">Who we are</span>
+        <h2 class="display-font mt-3 text-3xl font-extrabold md:text-5xl">Four friends. One idea. <span class="gradient-text">A better student experience.</span></h2>
+        <p class="mt-5 max-w-4xl muted-text">UniCircle is a student-focused platform created by four friends who believe university life becomes easier when useful resources are organized in one place. We started this project with a shared goal: make it simpler for students to find study material, manage academic tasks, build practical skills and stay connected with their campus community.</p>
+        <p class="mt-4 max-w-4xl muted-text">Our journey begins at International Islamic University Islamabad (IIUI). We are shaping UniCircle around real student needs and continuously improving it through feedback, thoughtful design and practical tools. Our aim is to grow into a helpful space for students across universities.</p>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Transition: transform/box-shadow .22s in src/styles/sample.css lifts this About statistic card on hover. -->
+          <div class="about-stat rounded-2xl p-5"><span class="text-2xl">🎓</span><b class="mt-3 block display-font">Made by students</b><p class="mt-2 text-sm muted-text">Built with an understanding of everyday university life.</p></div>
+          <div class="about-stat rounded-2xl p-5"><span class="text-2xl">🧩</span><b class="mt-3 block display-font">One connected space</b><p class="mt-2 text-sm muted-text">Study resources and useful student tools in one platform.</p></div>
+          <div class="about-stat rounded-2xl p-5"><span class="text-2xl">🤝</span><b class="mt-3 block display-font">Community first</b><p class="mt-2 text-sm muted-text">Improved with student ideas, needs and feedback.</p></div>
+          <div class="about-stat rounded-2xl p-5"><span class="text-2xl">📍</span><b class="mt-3 block display-font">Starting at IIUI</b><p class="mt-2 text-sm muted-text">Our starting point, with a vision to reach more campuses.</p></div>
+        </div>
+        <div class="mt-8 rounded-2xl p-6" style="background:var(--chip);color:var(--chipfg)">
+          <b class="display-font text-lg">Our vision</b>
+          <p class="mt-2 text-sm leading-relaxed">To make academic life more organized, collaborative and accessible—so students can spend less time searching for resources and more time learning, creating and growing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MESSAGE FROM THE FOUNDING TEAM -->
+  <div class="mx-auto max-w-5xl px-6 pt-20">
+    <div class="team-message rounded-[2rem] p-8 md:p-12">
+      <div class="team-copy">
+        <span class="inline-flex rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[.18em]">A note from our team</span>
+        <h2 class="display-font mt-5 text-3xl font-extrabold md:text-4xl">Built with friendship. Driven by purpose.</h2>
+        <p class="display-font mt-6 max-w-3xl text-xl font-bold leading-relaxed md:text-2xl">“We believe every student deserves a simpler way to learn, stay organized and move forward with confidence.”</p>
+        <p class="mt-5 max-w-3xl leading-relaxed" style="color:rgba(255,255,255,.88)">We are four friends who turned a shared idea into UniCircle. We know how scattered notes, deadlines and learning resources can make student life harder than it needs to be. So we came together to build a platform that brings helpful resources and practical tools closer to students. This is only the beginning, and we hope to keep growing with the people who use it.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <div class="flex -space-x-3" aria-label="Four founding friends"><span class="team-avatar flex h-12 w-12 items-center justify-center rounded-full bg-white display-font font-extrabold" style="color:#2f6bff">U</span><span class="team-avatar flex h-12 w-12 items-center justify-center rounded-full bg-white display-font font-extrabold" style="color:#8434f4">N</span><span class="team-avatar flex h-12 w-12 items-center justify-center rounded-full bg-white display-font font-extrabold" style="color:#0e9da8">I</span><span class="team-avatar flex h-12 w-12 items-center justify-center rounded-full bg-white display-font font-extrabold" style="color:#d45a9f">4</span></div>
+          <div><b class="display-font text-lg">The UniCircle Founding Four</b><p class="text-sm" style="color:rgba(255,255,255,.78)">Four friends · One shared vision</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>

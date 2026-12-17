@@ -1,1 +1,30 @@
-
+<!--
+  CSS reference: sample.css: .page, .display-font, .gradient-text, .glass-card, .button and
+  .form-field. react-support.css: .status-message for loading/status output.
+-->
+<section class="page" id="p-notes-hub">
+  <div class="mx-auto max-w-5xl px-6 pt-14">
+    <a href="#/features" target="_blank" rel="noopener noreferrer" class="underline text-sm">
+  ← Back to Features
+  </a>
+  <h1 class="display-font text-4xl font-extrabold md:text-6xl">Notes <span class="gradient-text">Hub</span></h1>
+  <p class="mt-4 muted-text">Scan pages of your notes like CamScanner, then download them as one PDF or Word file.</p>
+  <div class="glass-card mt-8 rounded-3xl p-6">
+    <h2 class="display-font text-2xl font-bold">📷 Scan notes</h2>
+    <div class="mt-4 flex flex-wrap items-center gap-3">
+      <label class="button gradient-background cursor-pointer px-5 py-3 text-white">Upload PDF<input id="scanner-pdf-upload" type="file" accept="application/pdf,.pdf" class="hidden"></label>
+      <label class="button glass-card cursor-pointer px-5 py-3">Upload images<input id="scanner-image-upload" type="file" accept="image/*" multiple class="hidden"></label>
+      <select id="scanner-filter" class="form-field" style="width:auto" aria-label="Filter"><option value="orig">Original (clearest)</option><option value="doc">Document (sharp)</option><option value="gray">Grayscale</option><option value="bw">Black &amp; white</option></select>
+    </div>
+    <div id="scanner-image-list" class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <button id="scanner-download-pdf" class="button gradient-background px-5 py-3 text-white">⬇ Download PDF</button>
+      <button id="scanner-download-word" class="button glass-card px-5 py-3">⬇ Download Word</button>
+      <button id="scanner-clear-button" class="button glass-card px-5 py-3">Clear</button>
+    </div>
+    <p id="scanner-status-message" class="mt-3 text-sm font-semibold" role="status"></p>
+  </div>
+  <h2 class="display-font mt-12 text-2xl font-bold">Saved links</h2>
+  <div id="notes-form-mount" data-react-form="notes"></div>
+  <div id="notes-list" class="mt-4 space-y-3"></div>
+</div></section>

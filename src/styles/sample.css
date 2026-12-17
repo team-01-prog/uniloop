@@ -1,1 +1,761 @@
-
+/* REQUIREMENT: Part B — Consistent design (shared theme variables, typography, cards, and button styles). */
+/* REQUIREMENT: Part B — Responsive and accessible styling (mobile breakpoints, focus states, and reduced-motion support). */
+/* CSS mapping:
+   Applies to: Global element styling used across the routed website (entry: src/main.jsx and src/App.jsx)
+   Selector: :root
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+:root {
+  --bg: #fbfaf6;
+  --fg: #111d35;
+  --muted: #657087;
+  --border: #e8dfc8;
+  --card: rgba(255,255,255,.94);
+  --solid: #fff;
+  --chip: #f5edda;
+  --chipfg: #59451a;
+  --blue: #80601f;
+  --purple: #765719;
+  --grad: linear-gradient(135deg,#10284d,#80601f);
+  --glow: 0 20px 60px -20px rgba(171,128,40,.38);
+}
+/* CSS mapping:
+   Applies to: Global element styling used across the routed website (entry: src/main.jsx and src/App.jsx)
+   Selector: html.dark
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+html.dark {
+  --bg: #081326;
+  --fg: #f7f0df;
+  --muted: #b6b09f;
+  --border: #39435a;
+  --card: rgba(18,34,58,.95);
+  --solid: #12213a;
+  --chip: #29364a;
+  --chipfg: #f3e4bd;
+}
+/* CSS mapping:
+   Applies to: Global element styling used across the routed website (entry: src/main.jsx and src/App.jsx)
+   Selector: html
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+html {
+  scroll-behavior: smooth;
+}
+/* CSS mapping:
+   Applies to: Global element styling used across the routed website (entry: src/main.jsx and src/App.jsx)
+   Selector: body
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+body {
+  margin: 0;
+  font-family: Inter,system-ui,sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering); src/legacy/header.html (Header markup); src/legacy/footer.html (Footer markup); src/pages/Contact.jsx (Contact component/code); src/pages/Tools.jsx (Tools component/code); src/components/NotFound.jsx (NotFound component/code); src/legacy/pages/faq.html (Faq markup); src/legacy/pages/cv.html (Cv markup); src/legacy/pages/home.html (Home markup); src/legacy/pages/contact.html (Contact markup); src/legacy/pages/updates.html (Updates markup); src/legacy/pages/notes-hub.html (Notes Hub markup); src/legacy/pages/events.html (Events markup); src/legacy/pages/roadmaps.html (Roadmaps markup); src/legacy/pages/features.html (Features markup); src/legacy/pages/blog.html (Blog markup); src/legacy/pages/study.html (Study markup)
+   Selector: .display-font
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+/* Typography utility used by page headings and cards in src/legacy/pages/*.html and src/pages/*.jsx. */
+.display-font {
+  font-family: Sora,Inter,sans-serif;
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering); src/legacy/header.html (Header markup); src/legacy/footer.html (Footer markup); src/pages/Contact.jsx (Contact component/code); src/pages/Tools.jsx (Tools component/code); src/components/NotFound.jsx (NotFound component/code); src/legacy/pages/faq.html (Faq markup); src/legacy/pages/cv.html (Cv markup); src/legacy/pages/home.html (Home markup); src/legacy/pages/contact.html (Contact markup); src/legacy/pages/updates.html (Updates markup); src/legacy/pages/notes-hub.html (Notes Hub markup); src/legacy/pages/events.html (Events markup); src/legacy/pages/roadmaps.html (Roadmaps markup); src/legacy/pages/features.html (Features markup); src/legacy/pages/blog.html (Blog markup); src/legacy/pages/study.html (Study markup)
+   Selector: html[lang=ur] body,html[lang=ur] .display-font
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+html[lang=ur] body,html[lang=ur] .display-font {
+  font-family: 'Noto Naskh Arabic',Inter,sans-serif;
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering); src/legacy/header.html (Header markup); src/legacy/footer.html (Footer markup); src/pages/NotesHub.jsx (NotesHub component/code); src/pages/Contact.jsx (Contact component/code); src/pages/Tools.jsx (Tools component/code); src/pages/Events.jsx (Events component/code); src/pages/Updates.jsx (Updates component/code); src/pages/Study.jsx (Study component/code); src/pages/CVBuilder.jsx (CVBuilder component/code); src/pages/Login.jsx (Login component/code); src/components/NotFound.jsx (NotFound component/code); src/legacy/pages/home.html (Home markup); src/legacy/pages/contact.html (Contact markup); src/legacy/pages/notes-hub.html (Notes Hub markup); src/legacy/pages/study.html (Study markup)
+   Selector: .gradient-background
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+/* Gradient utilities used by buttons, headings and decorative elements across src/legacy/pages/*.html. */
+.gradient-background {
+  background: var(--grad);
+}
+/* CSS mapping:
+   Applies to: src/legacy/header.html (Header markup); src/legacy/footer.html (Footer markup); src/pages/Tools.jsx (Tools component/code); src/legacy/pages/faq.html (Faq markup); src/legacy/pages/cv.html (Cv markup); src/legacy/pages/home.html (Home markup); src/legacy/pages/contact.html (Contact markup); src/legacy/pages/updates.html (Updates markup); src/legacy/pages/notes-hub.html (Notes Hub markup); src/legacy/pages/events.html (Events markup); src/legacy/pages/roadmaps.html (Roadmaps markup); src/legacy/pages/features.html (Features markup); src/legacy/pages/blog.html (Blog markup); src/legacy/pages/study.html (Study markup)
+   Selector: .gradient-text
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.gradient-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering); src/legacy/header.html (Header markup); src/legacy/footer.html (Footer markup); src/pages/Contact.jsx (Contact component/code); src/pages/Tools.jsx (Tools component/code); src/components/NotFound.jsx (NotFound component/code); src/legacy/pages/faq.html (Faq markup); src/legacy/pages/home.html (Home markup); src/legacy/pages/contact.html (Contact markup); src/legacy/pages/updates.html (Updates markup); src/legacy/pages/notes-hub.html (Notes Hub markup); src/legacy/pages/roadmaps.html (Roadmaps markup); src/legacy/pages/features.html (Features markup); src/legacy/pages/blog.html (Blog markup); src/legacy/pages/study.html (Study markup)
+   Selector: .muted-text
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.muted-text {
+  color: var(--muted);
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering); src/legacy/header.html (Header markup); src/legacy/toast.html (Toast markup); src/pages/NotesHub.jsx (NotesHub component/code); src/pages/Contact.jsx (Contact component/code); src/pages/Tools.jsx (Tools component/code); src/pages/Events.jsx (Events component/code); src/pages/Updates.jsx (Updates component/code); src/pages/CVBuilder.jsx (CVBuilder component/code); src/pages/Login.jsx (Login component/code); src/legacy/pages/faq.html (Faq markup); src/legacy/pages/home.html (Home markup); src/legacy/pages/contact.html (Contact markup); src/legacy/pages/notes-hub.html (Notes Hub markup); src/legacy/pages/study.html (Study markup)
+   Selector: .glass-card
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+/* Shared glass-card surface used across legacy page templates and React page components. */
+.glass-card {
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering); src/pages/Tools.jsx (Tools component/code); src/legacy/pages/home.html (Home markup); src/legacy/pages/contact.html (Contact markup); src/legacy/pages/features.html (Features markup)
+   Selector: .content-card
+   Purpose: styles the matching element(s) in the referenced code.
+   Transition: transform .2s,box-shadow .2s — smoothly lifts/moves the element while its shadow changes.
+*/
+/*
+ * Shared content cards: src/legacy/pages/home.html, features.html, contact.html and blog cards
+ * generated in public/legacy.js.
+ */
+.content-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition: transform .2s,box-shadow .2s;
+  display: block;
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering); src/pages/Tools.jsx (Tools component/code); src/legacy/pages/home.html (Home markup); src/legacy/pages/contact.html (Contact markup); src/legacy/pages/features.html (Features markup)
+   Selector: .content-card:hover
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.content-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--glow);
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .solution-visual
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+/* Home solution visuals: src/legacy/pages/home.html (.solution-visual, .solution-photo, .solution-tile). */
+.solution-visual {
+  background: linear-gradient(135deg,rgba(47,107,255,.08),rgba(132,52,244,.10));
+  border: 1px solid var(--border);
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .solution-photo
+   Purpose: styles the matching element(s) in the referenced code.
+   Transition: transform .6s ease — smoothly animates the element's position, size or rotation when its state changes.
+*/
+.solution-photo {
+  transition: transform .6s ease;
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .solution-visual:hover .solution-photo
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.solution-visual:hover .solution-photo {
+  transform: scale(1.035);
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .solution-tile
+   Purpose: styles the matching element(s) in the referenced code.
+   Transition: transform .25s,box-shadow .25s — smoothly lifts/moves the element while its shadow changes.
+*/
+.solution-tile {
+  position: relative;
+  transition: transform .25s,box-shadow .25s;
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .solution-tile:hover
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.solution-tile:hover {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: var(--glow);
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering)
+   Selector: .blog-cover
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+/* Blog article cover images are created by the article renderer in public/legacy.js. */
+.blog-cover {
+  height: 190px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+@media (prefers-reduced-motion:reduce) {
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .solution-photo,.solution-tile
+   Purpose: styles the matching element(s) in the referenced code.
+   Transition: none — smoothly animates the listed property changes instead of switching instantly.
+*/
+  .solution-photo,.solution-tile {
+    transition: none;
+  }
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering); src/legacy/header.html (Header markup); src/pages/NotesHub.jsx (NotesHub component/code); src/pages/Contact.jsx (Contact component/code); src/pages/Tools.jsx (Tools component/code); src/pages/Events.jsx (Events component/code); src/pages/Updates.jsx (Updates component/code); src/pages/Study.jsx (Study component/code); src/pages/CVBuilder.jsx (CVBuilder component/code); src/pages/Login.jsx (Login component/code); src/pages/Admin.jsx (Admin component/code); src/components/NotFound.jsx (NotFound component/code); src/legacy/pages/home.html (Home markup); src/legacy/pages/contact.html (Contact markup); src/legacy/pages/notes-hub.html (Notes Hub markup); src/legacy/pages/events.html (Events markup); src/legacy/pages/study.html (Study markup)
+   Selector: .button
+   Purpose: styles the matching element(s) in the referenced code.
+   Transition: transform .2s — smoothly animates the element's position, size or rotation when its state changes.
+*/
+/* Shared button styling used by legacy page templates and React components in src/pages/*.jsx. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: .875rem;
+  cursor: pointer;
+  transition: transform .2s;
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering); src/legacy/header.html (Header markup); src/pages/NotesHub.jsx (NotesHub component/code); src/pages/Contact.jsx (Contact component/code); src/pages/Tools.jsx (Tools component/code); src/pages/Events.jsx (Events component/code); src/pages/Updates.jsx (Updates component/code); src/pages/Study.jsx (Study component/code); src/pages/CVBuilder.jsx (CVBuilder component/code); src/pages/Login.jsx (Login component/code); src/pages/Admin.jsx (Admin component/code); src/components/NotFound.jsx (NotFound component/code); src/legacy/pages/home.html (Home markup); src/legacy/pages/contact.html (Contact markup); src/legacy/pages/notes-hub.html (Notes Hub markup); src/legacy/pages/events.html (Events markup); src/legacy/pages/study.html (Study markup)
+   Selector: .button:hover
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.button:hover {
+  transform: scale(1.04);
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering); src/pages/Tools.jsx (Tools component/code); src/legacy/pages/home.html (Home markup); src/legacy/pages/features.html (Features markup)
+   Selector: .coming-soon
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.coming-soon {
+  border-radius: 9999px;
+  background: var(--chip);
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--chipfg);
+}
+/* CSS mapping:
+   Applies to: src/pages/NotesHub.jsx (NotesHub component/code); src/pages/Contact.jsx (Contact component/code); src/pages/Tools.jsx (Tools component/code); src/pages/Events.jsx (Events component/code); src/pages/Updates.jsx (Updates component/code); src/pages/Study.jsx (Study component/code); src/pages/CVBuilder.jsx (CVBuilder component/code); src/pages/Login.jsx (Login component/code); src/legacy/pages/notes-hub.html (Notes Hub markup); src/legacy/pages/features.html (Features markup); src/legacy/pages/study.html (Study markup)
+   Selector: .form-field
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+/*
+ * Shared form controls used by NotesHub.jsx, Login.jsx, Contact.jsx and legacy forms in
+ * src/legacy/pages/*.html.
+ */
+.form-field {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--solid);
+  color: var(--fg);
+  padding: .75rem 1rem;
+  font-size: .9rem;
+  font-family: inherit;
+}
+/* CSS mapping:
+   Applies to: src/legacy/header.html (Header markup)
+   Selector: .navigation-links a
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+/* Header navigation links are mounted from src/legacy/header.html and populated by public/legacy.js. */
+.navigation-links a {
+  color: var(--muted);
+}
+/* CSS mapping:
+   Applies to: src/legacy/header.html (Header markup)
+   Selector: .navigation-links a:hover,.navigation-links a.on
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.navigation-links a:hover,.navigation-links a.on {
+  color: var(--fg);
+}
+/* CSS mapping:
+   Applies to: src/legacy/header.html (Header markup)
+   Selector: .navigation-links a.on
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.navigation-links a.on {
+  font-weight: 700;
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering); src/pages/Tools.jsx (Tools component/code); src/pages/Login.jsx (Login component/code); src/pages/Admin.jsx (Admin component/code); src/components/NotFound.jsx (NotFound component/code); src/legacy/pages/faq.html (Faq markup); src/legacy/pages/cv.html (Cv markup); src/legacy/pages/home.html (Home markup); src/legacy/pages/contact.html (Contact markup); src/legacy/pages/updates.html (Updates markup); src/legacy/pages/notes-hub.html (Notes Hub markup); src/legacy/pages/events.html (Events markup); src/legacy/pages/roadmaps.html (Roadmaps markup); src/legacy/pages/features.html (Features markup); src/legacy/pages/blog.html (Blog markup); src/legacy/pages/study.html (Study markup)
+   Selector: .page
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+/*
+ * Legacy page visibility: page sections come from src/legacy/pages/*.html and are switched by
+ * public/legacy.js.
+ */
+.page {
+  display: none;
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering); src/pages/Tools.jsx (Tools component/code); src/pages/Login.jsx (Login component/code); src/pages/Admin.jsx (Admin component/code); src/components/NotFound.jsx (NotFound component/code); src/legacy/pages/faq.html (Faq markup); src/legacy/pages/cv.html (Cv markup); src/legacy/pages/home.html (Home markup); src/legacy/pages/contact.html (Contact markup); src/legacy/pages/updates.html (Updates markup); src/legacy/pages/notes-hub.html (Notes Hub markup); src/legacy/pages/events.html (Events markup); src/legacy/pages/roadmaps.html (Roadmaps markup); src/legacy/pages/features.html (Features markup); src/legacy/pages/blog.html (Blog markup); src/legacy/pages/study.html (Study markup)
+   Selector: .page.active
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.page.active {
+  display: block;
+}
+/* CSS mapping:
+   Applies to: Global element styling used across the routed website (entry: src/main.jsx and src/App.jsx)
+   Selector: :focus-visible
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 2px;
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering)
+   Selector: .sw
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+/*
+ * Theme color swatches: rendered by Login.jsx and the contact theme controls in
+ * src/legacy/pages/contact.html.
+ */
+.sw {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering)
+   Selector: .sw.on
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.sw.on {
+  border-color: var(--fg);
+}
+/* CSS mapping:
+   Applies to: No direct matching class/ID markup found in the supplied source; this selector may support optional or dynamically mounted markup
+   Selector: .float-chip
+   Purpose: styles the matching element(s) in the referenced code.
+   Animation: none — repeats the named visual motion on the matched element.
+*/
+/* Floating hero chips are authored in src/legacy/pages/home.html. */
+.float-chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 1.25rem;
+  padding: 12px 18px;
+  font-weight: 700;
+  box-shadow: var(--glow);
+  animation: fl 5s ease-in-out infinite;
+}
+/* CSS mapping:
+   Applies to: No direct matching class/ID markup found in the supplied source; this selector may support optional or dynamically mounted markup
+   Selector: .float-chip i
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.float-chip i {
+  font-style: normal;
+  display: flex;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 20px;
+}
+/* Animation definition:
+   Name: fl
+   Used by selector(s): the selector that references this keyframe name
+   Working: gives the Home hero chip a gentle repeating up/down floating motion.
+*/
+@keyframes fl {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@media print {
+/* CSS mapping:
+   Applies to: Global element styling used across the routed website (entry: src/main.jsx and src/App.jsx)
+   Selector: body *
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+  body * {
+    visibility: hidden;
+  }
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering)
+   Selector: .printing,.printing *
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+  .printing,.printing * {
+    visibility: visible;
+  }
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering)
+   Selector: .printing
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+  .printing {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering); src/legacy/header.html (Header markup); src/pages/NotesHub.jsx (NotesHub component/code); src/pages/Contact.jsx (Contact component/code); src/pages/Tools.jsx (Tools component/code); src/pages/Events.jsx (Events component/code); src/pages/Updates.jsx (Updates component/code); src/pages/Study.jsx (Study component/code); src/pages/CVBuilder.jsx (CVBuilder component/code); src/pages/Login.jsx (Login component/code); src/pages/Admin.jsx (Admin component/code); src/components/NotFound.jsx (NotFound component/code); src/legacy/pages/home.html (Home markup); src/legacy/pages/contact.html (Contact markup); src/legacy/pages/notes-hub.html (Notes Hub markup); src/legacy/pages/events.html (Events markup); src/legacy/pages/features.html (Features markup); src/legacy/pages/study.html (Study markup)
+   Selector: .content-card,.button
+   Purpose: styles the matching element(s) in the referenced code.
+   Transition: none — smoothly animates the listed property changes instead of switching instantly.
+*/
+  .content-card,.button {
+    transition: none;
+  }
+/* CSS mapping:
+   Applies to: No direct matching class/ID markup found in the supplied source; this selector may support optional or dynamically mounted markup
+   Selector: .float-chip
+   Purpose: styles the matching element(s) in the referenced code.
+   Animation: none — repeats the named visual motion on the matched element.
+*/
+  .float-chip {
+    animation: none;
+  }
+}
+/* CSS mapping:
+   Applies to: src/legacy/header.html (Header markup)
+   Selector: .site-header-wrap
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+/*UniCircle theme-linked visual accents*/
+/* Header appearance: src/legacy/header.html (mounted by src/components/LegacyHeader.jsx). */
+.site-header-wrap {
+  background: var(--grad);
+  padding: 2px;
+  border-radius: 1.35rem;
+  box-shadow: var(--glow);
+}
+/* CSS mapping:
+   Applies to: src/legacy/header.html (Header markup)
+   Selector: .site-header-inner
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.site-header-inner {
+  background: var(--card);
+  backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb,var(--border) 65%,white);
+  border-radius: calc(1.35rem - 2px);
+}
+/* CSS mapping:
+   Applies to: src/legacy/header.html (Header markup); src/legacy/footer.html (Footer markup)
+   Selector: .brand-mark
+   Purpose: styles the matching element(s) in the referenced code.
+   Transition: transform .25s — smoothly animates the element's position, size or rotation when its state changes.
+*/
+.brand-mark {
+  box-shadow: 0 8px 22px color-mix(in srgb,var(--blue) 30%,transparent);
+  transition: transform .25s;
+}
+/* CSS mapping:
+   Applies to: src/legacy/header.html (Header markup); src/legacy/footer.html (Footer markup)
+   Selector: .brand-link:hover .brand-mark
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.brand-link:hover .brand-mark {
+  transform: rotate(-8deg) scale(1.06);
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering); src/legacy/header.html (Header markup)
+   Selector: #desktop-navigation a,#mobile-navigation a
+   Purpose: styles the matching element(s) in the referenced code.
+   Transition: color .2s — smoothly changes the element's color on hover or state change.
+*/
+#desktop-navigation a,#mobile-navigation a {
+  position: relative;
+  padding: 8px 2px;
+  transition: color .2s;
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering); src/legacy/header.html (Header markup)
+   Selector: #desktop-navigation a:after
+   Purpose: styles the matching element(s) in the referenced code.
+   Transition: transform .2s — smoothly animates the element's position, size or rotation when its state changes.
+*/
+#desktop-navigation a:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9px;
+  background: var(--grad);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s;
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering); src/legacy/header.html (Header markup)
+   Selector: #desktop-navigation a:hover:after,#desktop-navigation a.on:after
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+#desktop-navigation a:hover:after,#desktop-navigation a.on:after {
+  transform: scaleX(1);
+}
+/* CSS mapping:
+   Applies to: public/legacy.js (dynamic page rendering); src/legacy/header.html (Header markup); src/pages/NotesHub.jsx (NotesHub component/code); src/pages/Contact.jsx (Contact component/code); src/pages/Tools.jsx (Tools component/code); src/pages/Events.jsx (Events component/code); src/pages/Updates.jsx (Updates component/code); src/pages/Study.jsx (Study component/code); src/pages/CVBuilder.jsx (CVBuilder component/code); src/pages/Login.jsx (Login component/code); src/pages/Admin.jsx (Admin component/code); src/components/NotFound.jsx (NotFound component/code); src/legacy/pages/home.html (Home markup); src/legacy/pages/contact.html (Contact markup); src/legacy/pages/notes-hub.html (Notes Hub markup); src/legacy/pages/events.html (Events markup); src/legacy/pages/study.html (Study markup)
+   Selector: #auth .button
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+#auth .button {
+  box-shadow: 0 7px 18px color-mix(in srgb,var(--blue) 20%,transparent);
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .about-panel
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+/* About section panels and team message: src/legacy/pages/home.html. */
+.about-panel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg,color-mix(in srgb,var(--blue) 10%,transparent),color-mix(in srgb,var(--purple) 10%,transparent)),var(--card);
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .about-panel:before
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.about-panel:before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  right: -85px;
+  top: -105px;
+  border-radius: 50%;
+  background: var(--grad);
+  opacity: .12;
+  filter: blur(3px);
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .about-stat
+   Purpose: styles the matching element(s) in the referenced code.
+   Transition: transform .22s,box-shadow .22s — smoothly lifts/moves the element while its shadow changes.
+*/
+.about-stat {
+  border: 1px solid var(--border);
+  background: var(--card);
+  transition: transform .22s,box-shadow .22s;
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .about-stat:hover
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.about-stat:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--glow);
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .team-message
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.team-message {
+  position: relative;
+  overflow: hidden;
+  background: var(--grad);
+  color: #fff;
+  box-shadow: var(--glow);
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .team-message:after
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.team-message:after {
+  content: "“";
+  position: absolute;
+  right: 28px;
+  top: -42px;
+  font-family: Georgia,serif;
+  font-size: 220px;
+  line-height: 1;
+  color: rgba(255,255,255,.12);
+  pointer-events: none;
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .team-message .team-copy
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.team-message .team-copy {
+  position: relative;
+  z-index: 1;
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .team-avatar
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.team-avatar {
+  border: 2px solid rgba(255,255,255,.75);
+  box-shadow: 0 8px 24px rgba(0,0,0,.15);
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .team-message .team-avatar:nth-child(1)
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.team-message .team-avatar:nth-child(1) {
+  color: var(--blue) !important;
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .team-message .team-avatar:nth-child(2)
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.team-message .team-avatar:nth-child(2) {
+  color: var(--purple) !important;
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .team-message .team-avatar:nth-child(3)
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.team-message .team-avatar:nth-child(3) {
+  color: var(--blue) !important;
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .team-message .team-avatar:nth-child(4)
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.team-message .team-avatar:nth-child(4) {
+  color: var(--purple) !important;
+}
+/* CSS mapping:
+   Applies to: src/legacy/footer.html (Footer markup)
+   Selector: .site-footer
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+/* Footer layout and links: src/legacy/footer.html (mounted by src/components/LegacyFooter.jsx). */
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg,color-mix(in srgb,var(--blue) 9%,transparent),color-mix(in srgb,var(--purple) 12%,transparent)),var(--card);
+  border: 1px solid var(--border);
+  border-radius: 2rem 2rem 0 0;
+}
+/* CSS mapping:
+   Applies to: src/legacy/footer.html (Footer markup)
+   Selector: .footer-orb
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.footer-orb {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: -90px;
+  top: -140px;
+  border-radius: 50%;
+  background: var(--grad);
+  opacity: .13;
+  filter: blur(8px);
+  pointer-events: none;
+}
+/* CSS mapping:
+   Applies to: src/legacy/footer.html (Footer markup)
+   Selector: .footer-link
+   Purpose: styles the matching element(s) in the referenced code.
+   Transition: transform .2s,color .2s — smoothly animates the element's position, size or rotation when its state changes.
+*/
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  transition: transform .2s,color .2s;
+}
+/* CSS mapping:
+   Applies to: src/legacy/footer.html (Footer markup)
+   Selector: .footer-link:hover
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.footer-link:hover {
+  transform: translateX(4px);
+  color: var(--blue);
+}
+/* CSS mapping:
+   Applies to: src/legacy/footer.html (Footer markup)
+   Selector: .footer-social
+   Purpose: styles the matching element(s) in the referenced code.
+   Transition: transform .2s,box-shadow .2s — smoothly lifts/moves the element while its shadow changes.
+*/
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 14px;
+  padding: 10px 13px;
+  transition: transform .2s,box-shadow .2s;
+}
+/* CSS mapping:
+   Applies to: src/legacy/footer.html (Footer markup)
+   Selector: .footer-social:hover
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.footer-social:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glow);
+}
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .solution-visual
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+.solution-visual {
+  background: linear-gradient(135deg,color-mix(in srgb,var(--blue) 9%,transparent),color-mix(in srgb,var(--purple) 11%,transparent));
+  border: 1px solid var(--border);
+}
+@media (max-width:640px) {
+/* CSS mapping:
+   Applies to: src/legacy/header.html (Header markup)
+   Selector: .site-header-wrap
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+  .site-header-wrap {
+    border-radius: 1.1rem;
+  }
+/* CSS mapping:
+   Applies to: src/legacy/header.html (Header markup)
+   Selector: .site-header-inner
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+  .site-header-inner {
+    border-radius: calc(1.1rem - 2px);
+  }
+/* CSS mapping:
+   Applies to: src/legacy/pages/home.html (Home markup)
+   Selector: .team-message:after
+   Purpose: styles the matching element(s) in the referenced code.
+*/
+  .team-message:after {
+    right: 5px;
+    font-size: 150px;
+  }
+}

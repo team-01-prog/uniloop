@@ -1,1 +1,20 @@
-
+<!--
+  CSS CONNECTION MAP:
+  src/styles/sample.css:
+    .display-font, html[lang=ur] body,html[lang=ur] .display-font, .gradient-text, .page,
+      .page.active
+-->
+<!--
+  CSS reference: sample.css: .page, .display-font, .gradient-text and shared form/button
+  utilities; print layout uses .printing.
+-->
+<section class="page" id="p-cv"><div class="mx-auto max-w-6xl px-6 pt-14">
+  <a href="#/features" target="_blank" rel="noopener noreferrer" class="underline text-sm">
+  ← Back to Features
+  </a>
+  <h1 data-t="cv_h" class="display-font text-4xl font-extrabold md:text-6xl">CV <span class="gradient-text">Builder</span></h1>
+  <div class="mt-8 grid gap-8 lg:grid-cols-2">
+    <div id="cv-form-mount" data-react-form="cv"></div>
+    <div id="cv-preview" class="overflow-hidden rounded-3xl text-sm leading-relaxed" style="background:#fff;color:#111;border:1px solid #ddd;min-height:420px;padding:32px"></div>
+  </div>
+</div></section>

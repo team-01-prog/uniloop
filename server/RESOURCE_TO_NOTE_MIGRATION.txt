@@ -1,0 +1,10 @@
+Resource to Note collection migration
+
+If the old MongoDB "resources" collection already contains Notes Hub records,
+first make a database backup, then run this command from the server folder:
+
+  npm run migrate:resources-to-notes
+
+The script copies records whose old type is "Note" into the new "notes"
+collection. It drops the old "resources" collection only after the copy finishes.
+Do not run it before configuring MONGO_URI in server/.env.

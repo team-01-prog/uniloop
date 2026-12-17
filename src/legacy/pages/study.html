@@ -1,1 +1,33 @@
-
+<!--
+  CSS reference: sample.css: .page, .display-font, .gradient-text, .glass-card, .button and
+  .form-field. react-support.css: .status-message for timer/planner feedback.
+-->
+<section class="page" id="p-study"><div class="mx-auto max-w-5xl px-6 pt-14">
+  <h1 data-t="st_h" class="display-font text-4xl font-extrabold md:text-6xl">Study Timer &amp; <span class="gradient-text">Planner</span></h1>
+  <div class="glass-card mt-8 rounded-3xl p-8 text-center">
+    <h2 class="display-font text-2xl font-bold">Pomodoro timer</h2>
+    <div id="pomodoro-modes" class="mt-4 flex flex-wrap justify-center gap-2"><button data-m="f" class="button px-4 py-2">Focus</button><button data-m="s" class="button px-4 py-2">Short break</button><button data-m="l" class="button px-4 py-2">Long break</button></div>
+    <p id="pomodoro-timer" class="display-font my-6 text-7xl font-extrabold" aria-live="off">25:00</p>
+    <div class="flex flex-wrap justify-center gap-3"><button id="pomodoro-start-button" class="button gradient-background px-8 py-3 text-white">Start</button><button id="pomodoro-reset-button" class="button glass-card px-8 py-3">Reset</button><button id="pomodoro-stop-button" class="button glass-card px-8 py-3" style="display:none">🔕 Stop alarm</button></div>
+    <p id="pomodoro-session-count" class="mt-4 text-sm muted-text"></p>
+    <p id="pomodoro-status-message" class="mt-2 text-sm font-semibold" role="status" aria-live="polite"></p>
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm muted-text">
+      <label>Focus <input id="pomodoro-focus-duration" aria-label="Focus duration in minutes" type="number" min="1" max="180" class="form-field" style="width:5rem"></label>
+      <label>Short <input id="pomodoro-short-break-duration" aria-label="Short break duration in minutes" type="number" min="1" max="180" class="form-field" style="width:5rem"></label>
+      <label>Long <input id="pomodoro-long-break-duration" aria-label="Long break duration in minutes" type="number" min="1" max="180" class="form-field" style="width:5rem"></label> minutes
+    </div>
+  </div>
+  <div class="mt-8 grid gap-8 lg:grid-cols-2">
+    <div class="glass-card rounded-3xl p-6">
+      <h2 class="display-font text-2xl font-bold">Exam countdown</h2>
+      <div id="exam-form-mount" data-react-form="exam"></div>
+      <div id="exam-list" class="mt-4 space-y-3"></div>
+    </div>
+    <div class="glass-card rounded-3xl p-6">
+      <h2 class="display-font text-2xl font-bold">Daily study schedule</h2>
+      <p class="mt-1 text-xs muted-text">Repeats every day. Ticks reset automatically each morning.</p>
+      <div id="plan-form-mount" data-react-form="plan"></div>
+      <div id="study-plan-list" class="mt-4 space-y-3"></div>
+    </div>
+  </div>
+</div></section>

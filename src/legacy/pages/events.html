@@ -1,1 +1,25 @@
-
+<!--
+  CSS CONNECTION MAP:
+  src/styles/sample.css:
+    .display-font, html[lang=ur] body,html[lang=ur] .display-font, .gradient-text, .button,
+      .button:hover, .page, .page.active, .content-card,.button, #auth .button
+  Motion/transition effects:
+    .button: Transition: transform .2s — smoothly animates the element's position, size or
+        rotation when its state changes.
+    .content-card,.button: Transition: none — smoothly animates the listed property changes
+        instead of switching instantly.
+-->
+<!--
+  CSS reference: sample.css: .page, .display-font, .gradient-text, .button and shared layout
+  utilities. react-support.css: .status-message for event status feedback.
+-->
+<section class="page" id="p-events"><div class="mx-auto max-w-4xl px-6 pt-14">
+  <a href="#/features" target="_blank" rel="noopener noreferrer" class="underline text-sm">
+  ← Back to Features
+  </a>
+  <h1 data-t="ev_h" class="display-font text-4xl font-extrabold md:text-6xl">Events &amp; <span class="gradient-text">Workshops</span></h1>
+  <div id="events-form-mount" data-react-form="events"></div>
+  <p id="event-status-message" class="mt-3 text-sm font-semibold" role="status"></p>
+  <div id="event-filters" class="mt-6 flex gap-2"><button data-f="all" class="button px-5 py-2">All</button><button data-f="campus" class="button px-5 py-2">Campus</button><button data-f="online" class="button px-5 py-2">Online</button></div>
+  <div id="events-list" class="mt-6 space-y-4"></div>
+</div></section>

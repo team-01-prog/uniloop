@@ -1,1 +1,33 @@
-
+<!--
+  CSS reference: sample.css: .page, .content-card, .glass-card, .display-font, .gradient-text
+  and shared button/form utilities.
+-->
+<section class="page" id="p-contact">
+  <section id="contact-us" class="pt-14 pb-12 md:pt-20" style="scroll-margin-top:6rem"><div class="mx-auto max-w-6xl px-6 text-center">
+    <span class="text-xs font-semibold uppercase" style="letter-spacing:.2em;color:var(--purple)">Contact us</span>
+    <h2 data-t="ct_h" class="display-font mt-4 text-5xl font-extrabold leading-[1.05] md:text-7xl">Let's <span class="gradient-text">talk</span></h2>
+    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed muted-text md:text-xl">Questions, feedback or partnership ideas? Send us a message and we'll reply to the email you give us.</p>
+  </div></section>
+  <section class="pb-16"><div class="mx-auto grid max-w-6xl gap-8 px-6 lg:grid-cols-[1fr_1.45fr]">
+    <div class="space-y-5">
+      <div class="glass-card rounded-3xl p-7"><span class="gradient-background mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl text-xl text-white">✉️</span><h2 class="display-font text-xl font-bold">Email us</h2><p class="mt-1 text-sm muted-text">For anything, big or small.</p>
+        <a href="mailto:uniloop.pk@gmail.com" class="mt-3 block break-all text-base font-semibold underline">unicircle4@gmail.com</a>
+        <button id="copy-mail" type="button" class="button glass-card mt-4 px-4 py-2">Copy email address</button><p id="copy-msg" class="mt-2 text-xs font-semibold muted-text" role="status" aria-live="polite"></p></div>
+      <div class="glass-card rounded-3xl p-7"><span class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl text-xl text-white" style="background:var(--purple)">🏫</span><h2 class="display-font text-xl font-bold">Where we are</h2><p class="mt-2 text-sm leading-relaxed muted-text">UniCircle is in early beta, starting at International Islamic University Islamabad.</p></div>
+      <div class="glass-card rounded-3xl p-7"><span class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl text-xl text-white" style="background:#00d1d9">🌐</span><h2 class="display-font text-xl font-bold">Follow us</h2>
+        <div class="mt-4 grid grid-cols-1 gap-3 text-sm font-semibold">
+          <a href="https://whatsapp.com/channel/0029VbEgYveJ3jv0bU3c6e2r" target="_blank" rel="noopener noreferrer" class="content-card flex items-center justify-between rounded-2xl px-4 py-3"><span>💬 WhatsApp channel</span><span aria-hidden="true">↗</span></a>
+          <a href="https://www.instagram.com/uni_circle04/" target="_blank" rel="noopener noreferrer" class="content-card flex items-center justify-between rounded-2xl px-4 py-3"><span>📸 Instagram</span><span aria-hidden="true">↗</span></a>
+          
+        </div>
+      </div>
+    </div>
+    <div id="contact-form-mount" data-react-form="contact"></div>
+  </div></section>
+  <section class="pb-8"><div class="mx-auto max-w-6xl px-6">
+    <h2 class="display-font text-center text-3xl font-bold">Need something <span class="gradient-text">faster?</span></h2>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2">
+      <a href="#/faq" target="_blank" rel="noopener noreferrer" class="content-card rounded-3xl p-7 text-center"><span class="text-4xl">❓</span><h3 class="display-font mt-3 text-xl font-bold">Read the FAQ</h3><p class="mt-2 text-sm muted-text">Quick answers to common questions.</p></a>
+      <a href="#/login" target="_blank" rel="noopener noreferrer" class="content-card rounded-3xl p-7 text-center"><span class="text-4xl">🚀</span><h3 class="display-font mt-3 text-xl font-bold">Create a free account</h3><p class="mt-2 text-sm muted-text">Join UniCircle and start using student tools.</p></a>
+    </div></div></section>
+</section>

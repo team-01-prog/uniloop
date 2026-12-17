@@ -1,1 +1,44 @@
-
+<!--
+  CSS: src/styles/sample.css styles .site-footer, .footer-orb, .footer-link and .footer-social
+  in this footer.
+-->
+<footer class="mt-24 px-3 sm:px-4">
+  <div class="mx-auto max-w-6xl">
+    <div class="h-1.5 rounded-t-full gradient-background"></div>
+    <div class="site-footer">
+      <div class="footer-orb"></div>
+      <div class="relative mx-auto grid max-w-6xl gap-10 px-6 py-12 md:grid-cols-[1.3fr_.8fr_1fr] md:px-10 md:py-14">
+        <div>
+          <a href="#/home" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3"><span class="brand-mark gradient-background flex h-12 w-12 items-center justify-center rounded-2xl text-2xl text-white">🎓</span><span class="display-font text-2xl font-extrabold">Uni<span class="gradient-text">Circle</span></span></a>
+          <p class="mt-5 max-w-sm text-sm leading-relaxed muted-text">A student-built space for finding resources, organizing academic life and growing together. Built by four friends, for students.</p>
+          <span class="mt-5 inline-flex rounded-full px-3 py-1.5 text-xs font-semibold" style="background:var(--chip);color:var(--chipfg)">📍 Starting at IIUI · Islamabad</span>
+        </div>
+        <div>
+          <h3 class="display-font text-lg font-bold">Explore UniCircle</h3>
+          <nav class="mt-4 flex flex-col gap-3 text-sm" aria-label="Footer navigation">
+            <!-- Transition: .footer-link in src/styles/sample.css slides the link slightly and changes its color on hover. -->
+            <a class="footer-link muted-text" href="#/home" target="_blank" rel="noopener noreferrer">⌂ <span>Home</span></a>
+            <a class="footer-link muted-text" href="#/features" target="_blank" rel="noopener noreferrer">✦ <span>Features</span></a>
+            <a class="footer-link muted-text" href="#/tools" target="_blank" rel="noopener noreferrer">⚙ <span>Student tools</span></a>
+            <a class="footer-link muted-text" href="#/blog" target="_blank" rel="noopener noreferrer">✎ <span>Blog</span></a>
+            <a class="footer-link muted-text" href="#/contact" target="_blank" rel="noopener noreferrer">✉ <span>Contact</span></a>
+          </nav>
+        </div>
+        <div>
+          <h3 class="display-font text-lg font-bold">Stay connected</h3>
+          <p class="mt-2 text-sm muted-text">Follow our journey and share your ideas with us.</p>
+          <div class="mt-4 grid gap-2">
+            <!-- Transition: .footer-social in src/styles/sample.css lifts the social link and changes its shadow on hover. -->
+            <a class="footer-social text-sm font-semibold" href="https://whatsapp.com/channel/0029VbEgYveJ3jv0bU3c6e2r" target="_blank" rel="noopener noreferrer"><span>💬</span> WhatsApp <span class="ml-auto">↗</span></a>
+            <a class="footer-social text-sm font-semibold" href="https://www.instagram.com/uni_circle04/" target="_blank" rel="noopener noreferrer"><span>📸</span> Instagram <span class="ml-auto">↗</span></a>
+            <a class="footer-social text-sm font-semibold" href="unicircle4@gmail.com"><span>✉️</span> Email <span class="ml-auto">↗</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="relative flex flex-col items-center justify-between gap-2 border-t px-6 py-5 text-center text-xs muted-text sm:flex-row sm:text-left md:px-10" style="border-color:var(--border)">
+        <span>© 2026 UniCircle. Made with purpose by the Founding Four.</span>
+        <a href="#/home" target="_blank" rel="noopener noreferrer" class="font-semibold gradient-text">Learn · Connect · Grow ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>
